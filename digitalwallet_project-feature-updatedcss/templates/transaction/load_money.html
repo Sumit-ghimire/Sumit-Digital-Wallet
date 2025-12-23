@@ -1,0 +1,30 @@
+{% extends 'base_dashboard.html' %}
+{% load static %}
+
+{# --- Link to custom CSS for this page --- #}
+{% block extra_head %} {# Assuming base_dashboard.html has an 'extra_head' block in its <head> section #}
+<link rel="stylesheet" href="{% static 'css/styles_load_transfer.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content-card">
+    <h2 class="section-title">Load Money into Your Wallet</h2>
+    <p class="section-description">Please enter the amount you wish to add to your wallet balance.</p>
+
+    <!-- A simple HTML form -->
+    <form action="{% url 'transaction:initiate_khalti' %}" method="POST" class="load-money-form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="load-amount" class="form-label">Amount (Rs.)</label>
+            <input type="number" id="load-amount" name="amount" placeholder="Enter amount (e.g., 500)" min="10" required class="form-input">
+        </div>
+        <br>
+        <button type="submit" class="btn">
+            Proceed to Pay with Khalti
+        </button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% endblock %}
